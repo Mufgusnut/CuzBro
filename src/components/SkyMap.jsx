@@ -337,9 +337,17 @@ function createBackgroundStars(count = 360) {
 
 const BACKGROUND_STARS = createBackgroundStars();
 
+// Seasonal planner catalog.
+// `seasons` controls when a target is placed on the sky map automatically:
+// winter = Dec-Feb, spring = Mar-May, summer = Jun-Aug, fall = Sep-Nov.
+// Targets with no `seasons` (the planets) are shown all year.
+// Optional tuning flags: `baseDifficulty` overrides the object-type default,
+// `isHuge` marks targets far larger than the CPC 800 field, `isBright` marks
+// showpiece nebulae that do not need a filter or perfect darkness.
 const FUTURE_TARGETS = [
   {
     title: 'Pillars of Creation',
+    seasons: ['summer'],
     shortTitle: 'Eagle Nebula',
     constellation: 'Serpens',
     objectType: 'Emission Nebula',
@@ -352,6 +360,7 @@ const FUTURE_TARGETS = [
   },
   {
     title: 'Cat’s Eye Nebula',
+    seasons: ['spring', 'summer'],
     shortTitle: 'NGC 6543',
     constellation: 'Draco',
     objectType: 'Planetary Nebula',
@@ -364,6 +373,7 @@ const FUTURE_TARGETS = [
   },
   {
     title: 'North America Nebula',
+    seasons: ['summer', 'fall'],
     shortTitle: 'NGC 7000',
     constellation: 'Cygnus',
     objectType: 'Emission Nebula',
@@ -376,6 +386,7 @@ const FUTURE_TARGETS = [
   },
   {
     title: 'Veil Nebula',
+    seasons: ['summer', 'fall'],
     shortTitle: 'Veil',
     constellation: 'Cygnus',
     objectType: 'Supernova Remnant',
@@ -388,6 +399,7 @@ const FUTURE_TARGETS = [
   },
   {
     title: 'M31 Andromeda Galaxy',
+    seasons: ['fall', 'winter'],
     shortTitle: 'M31',
     constellation: 'Andromeda',
     objectType: 'Galaxy',
@@ -400,6 +412,7 @@ const FUTURE_TARGETS = [
   },
   {
     title: 'Double Cluster',
+    seasons: ['fall', 'winter'],
     shortTitle: 'Double Cluster',
     constellation: 'Perseus',
     objectType: 'Open Cluster',
@@ -409,6 +422,168 @@ const FUTURE_TARGETS = [
     bestSeason: 'Fall / winter',
     gear: 'Low power eyepiece or camera',
     notes: 'Bright, easy, beautiful pair of clusters. Great visual target and a good future photo subject.'
+  },
+  {
+    title: 'M42 Orion Nebula',
+    seasons: ['winter'],
+    shortTitle: 'M42',
+    constellation: 'Orion',
+    objectType: 'Emission Nebula',
+    ra: 5.588,
+    dec: -5.391,
+    priority: 'High',
+    bestSeason: 'Winter',
+    baseDifficulty: 1.8,
+    isBright: true,
+    gear: 'Camera with reducer; short exposures protect the Trapezium core',
+    notes: 'The showpiece of the winter sky. Bright enough to see structure visually and forgiving for the camera, but the core blows out fast, so mix short and longer exposures.'
+  },
+  {
+    title: 'Pleiades',
+    seasons: ['fall', 'winter'],
+    shortTitle: 'M45',
+    constellation: 'Taurus',
+    objectType: 'Open Cluster',
+    ra: 3.787,
+    dec: 24.117,
+    priority: 'High',
+    bestSeason: 'Late fall / winter',
+    isHuge: true,
+    gear: '32mm eyepiece or reducer; much wider than the CPC 800 field',
+    notes: 'The Seven Sisters. Brilliant blue stars, but the cluster spans almost two degrees, so the CPC 800 frames only the central stars. The faint reflection nebulosity needs dark sky and long integration.'
+  },
+  {
+    title: 'M1 Crab Nebula',
+    seasons: ['winter'],
+    shortTitle: 'M1',
+    constellation: 'Taurus',
+    objectType: 'Supernova Remnant',
+    ra: 5.575,
+    dec: 22.015,
+    priority: 'Medium',
+    bestSeason: 'Winter',
+    baseDifficulty: 3.8,
+    gear: 'Camera at native or f/6.3; UHC helps the filaments',
+    notes: 'Remnant of the supernova of 1054. Small enough to suit the CPC 800 well, but low surface brightness means it wants a dark, Moon-free night and plenty of stacked frames.'
+  },
+  {
+    title: 'Eskimo Nebula',
+    seasons: ['winter', 'spring'],
+    shortTitle: 'NGC 2392',
+    constellation: 'Gemini',
+    objectType: 'Planetary Nebula',
+    ra: 7.486,
+    dec: 20.912,
+    priority: 'Medium',
+    bestSeason: 'Winter',
+    gear: 'High power; small bright target that suits the SCT',
+    notes: 'Compact, bright planetary nebula with a central star and a fuzzy outer shell. A great winter counterpart to the Cat’s Eye for the CPC 800 at native focal length.'
+  },
+  {
+    title: 'M35',
+    seasons: ['winter'],
+    shortTitle: 'M35',
+    constellation: 'Gemini',
+    objectType: 'Open Cluster',
+    ra: 6.148,
+    dec: 24.333,
+    priority: 'Medium',
+    bestSeason: 'Winter',
+    gear: '32mm eyepiece or camera with reducer',
+    notes: 'Rich open cluster at the foot of Gemini. With the reducer you can also catch the small, faint companion cluster NGC 2158 in the same frame.'
+  },
+  {
+    title: 'M37',
+    seasons: ['winter'],
+    shortTitle: 'M37',
+    constellation: 'Auriga',
+    objectType: 'Open Cluster',
+    ra: 5.873,
+    dec: 32.553,
+    priority: 'Medium',
+    bestSeason: 'Winter',
+    gear: '32mm eyepiece or camera; fits the field well',
+    notes: 'The richest of the three Auriga Messier clusters, with a bright orange star near the center. Passes nearly overhead from Maine in winter.'
+  },
+  {
+    title: 'Rosette Nebula',
+    seasons: ['winter'],
+    shortTitle: 'NGC 2244',
+    constellation: 'Monoceros',
+    objectType: 'Emission Nebula',
+    ra: 6.532,
+    dec: 4.95,
+    priority: 'Medium',
+    bestSeason: 'Winter',
+    isHuge: true,
+    gear: 'Wide field camera and UHC filter; far larger than the CPC 800 field',
+    notes: 'Huge, faint ring of nebulosity around the bright cluster NGC 2244. The cluster is an easy visual target; the nebula itself is a filter-and-camera project and only a section fits in the frame.'
+  },
+  {
+    title: 'M81 Bode’s Galaxy',
+    seasons: ['winter', 'spring'],
+    shortTitle: 'M81',
+    constellation: 'Ursa Major',
+    objectType: 'Galaxy',
+    ra: 9.926,
+    dec: 69.065,
+    priority: 'High',
+    bestSeason: 'Late winter / spring',
+    baseDifficulty: 3.4,
+    gear: 'Camera with reducer; M82 sits just over half a degree away',
+    notes: 'One of the brightest galaxies in the sky and circumpolar from Maine, in your clear northern sky. M82, the Cigar Galaxy, is close by and makes a good second target the same night.'
+  },
+  {
+    title: 'Leo Triplet',
+    seasons: ['spring'],
+    shortTitle: 'M66',
+    constellation: 'Leo',
+    objectType: 'Galaxy',
+    ra: 11.337,
+    dec: 12.992,
+    priority: 'Medium',
+    bestSeason: 'Spring',
+    gear: 'Camera with reducer; the full trio is wider than the native field',
+    notes: 'M65, M66, and NGC 3628 under the hind leg of Leo. The CPC 800 frames one or two at a time; M66 is the brightest and the best place to center.'
+  },
+  {
+    title: 'M3',
+    seasons: ['spring'],
+    shortTitle: 'M3',
+    constellation: 'Canes Venatici',
+    objectType: 'Globular Cluster',
+    ra: 13.703,
+    dec: 28.377,
+    priority: 'High',
+    bestSeason: 'Spring',
+    gear: 'Native CPC 800; short exposures',
+    notes: 'A spring globular that rivals M13. Bright, dense, and a strong match for the CPC 800 both visually and with the camera.'
+  },
+  {
+    title: 'M101 Pinwheel Galaxy',
+    seasons: ['spring'],
+    shortTitle: 'M101',
+    constellation: 'Ursa Major',
+    objectType: 'Galaxy',
+    ra: 14.054,
+    dec: 54.349,
+    priority: 'Medium',
+    bestSeason: 'Spring',
+    gear: 'Camera with reducer; needs dark, Moon-free sky',
+    notes: 'Large face-on spiral near the end of the Big Dipper handle. Very low surface brightness, so it is a long-integration target for a transparent night.'
+  },
+  {
+    title: 'M104 Sombrero Galaxy',
+    seasons: ['spring'],
+    shortTitle: 'M104',
+    constellation: 'Virgo',
+    objectType: 'Galaxy',
+    ra: 12.666,
+    dec: -11.623,
+    priority: 'Medium',
+    bestSeason: 'Spring',
+    gear: 'Native CPC 800 or f/6.3; catch it near culmination',
+    notes: 'Compact edge-on galaxy with a sharp dust lane. It stays low in the south from Maine, so trees and haze are the main obstacles.'
   },
   {
     title: 'Saturn',
@@ -511,6 +686,66 @@ const FUTURE_TARGET_GUIDES = {
     anchorStars: ['Mirfak', 'Eta Per', 'Delta Per'],
     finderNote: 'Look between Perseus and Cassiopeia. This is one of the friendliest visual targets and looks great at low power.'
   },
+  'M42 Orion Nebula': {
+    guideConstellation: 'Orion',
+    anchorStars: ['Alnitak', 'Alnilam', 'Mintaka', 'Rigel', 'Saiph'],
+    finderNote: 'Find the three belt stars, then drop south to the sword hanging below them. M42 is the fuzzy middle "star" of the sword.'
+  },
+  Pleiades: {
+    guideConstellation: 'Taurus',
+    anchorStars: ['Alcyone', 'Aldebaran', 'Ain'],
+    finderNote: 'Naked-eye cluster northwest of Aldebaran and the Hyades. Follow Orion’s belt up through Aldebaran and keep going to the tight little dipper shape.'
+  },
+  'M1 Crab Nebula': {
+    guideConstellation: 'Taurus',
+    anchorStars: ['Tianguan', 'Elnath', 'Aldebaran'],
+    finderNote: 'Start at Tianguan (Zeta Tauri), the southern horn tip of Taurus. M1 sits about one degree northwest of it.'
+  },
+  'Eskimo Nebula': {
+    guideConstellation: 'Gemini',
+    anchorStars: ['Wasat', 'Pollux', 'Castor'],
+    finderNote: 'Start at Wasat (Delta Geminorum) and move about two degrees east-southeast. At low power it looks like a slightly soft blue-green star.'
+  },
+  M35: {
+    guideConstellation: 'Gemini',
+    anchorStars: ['Propus', 'Tejat', 'Alhena'],
+    finderNote: 'Look just northwest of Propus (Eta Geminorum) at the foot of Gemini, on the Taurus side of the constellation.'
+  },
+  M37: {
+    guideConstellation: 'Auriga',
+    anchorStars: ['Mahasim', 'Elnath', 'Capella'],
+    finderNote: 'Find the line from Mahasim (Theta Aurigae) to Elnath. M37 sits just outside the Auriga pentagon, east of the midpoint of that line.'
+  },
+  'Rosette Nebula': {
+    guideConstellation: 'Monoceros',
+    anchorStars: ['Betelgeuse', 'Procyon', 'Alhena'],
+    finderNote: 'Monoceros has no bright stars, so use the line from Betelgeuse toward Procyon. The Rosette cluster is about a third of the way along, slightly south of the line.'
+  },
+  'M81 Bode’s Galaxy': {
+    guideConstellation: 'Ursa Major',
+    anchorStars: ['Phecda', 'Dubhe', 'Merak'],
+    finderNote: 'Draw a line diagonally across the Big Dipper bowl from Phecda to Dubhe and extend it the same distance again. M81 and M82 share a low-power field there.'
+  },
+  'Leo Triplet': {
+    guideConstellation: 'Leo',
+    anchorStars: ['Chertan', 'Denebola', 'Regulus'],
+    finderNote: 'Start at Chertan (Theta Leonis) in the hindquarters of Leo and move about two and a half degrees south-southeast.'
+  },
+  M3: {
+    guideConstellation: 'Canes Venatici',
+    anchorStars: ['Arcturus', 'Cor Caroli'],
+    finderNote: 'M3 sits a little less than halfway along the line from Arcturus to Cor Caroli.'
+  },
+  'M101 Pinwheel Galaxy': {
+    guideConstellation: 'Ursa Major',
+    anchorStars: ['Mizar', 'Alkaid'],
+    finderNote: 'M101 forms a rough triangle with Mizar and Alkaid at the end of the Big Dipper handle, on the side away from the bowl.'
+  },
+  'M104 Sombrero Galaxy': {
+    guideConstellation: 'Virgo',
+    anchorStars: ['Spica'],
+    finderNote: 'Low in the south, about eleven degrees west of Spica near the Virgo/Corvus border. Catch it when it is due south.'
+  },
   Saturn: {
     guideConstellation: 'Solar System',
     anchorStars: [],
@@ -596,7 +831,47 @@ const STAR_CATALOG = [
   { name: 'Xi Ser', ra: 17.6264, dec: -15.3986, mag: 3.5 },
   { name: 'Nu Ser', ra: 17.3471, dec: -12.8469, mag: 4.3 },
   { name: 'Omicron Ser', ra: 17.6903, dec: -12.8753, mag: 4.3 },
-  { name: 'Theta1 Ser', ra: 18.9369, dec: 4.2036, mag: 4.6 }
+  { name: 'Theta1 Ser', ra: 18.9369, dec: 4.2036, mag: 4.6 },
+
+  // Winter finder constellations
+  { name: 'Betelgeuse', ra: 5.9195, dec: 7.4071, mag: 0.5 },
+  { name: 'Rigel', ra: 5.2423, dec: -8.2016, mag: 0.1 },
+  { name: 'Bellatrix', ra: 5.4189, dec: 6.3497, mag: 1.6 },
+  { name: 'Saiph', ra: 5.7959, dec: -9.6696, mag: 2.1 },
+  { name: 'Alnitak', ra: 5.6793, dec: -1.9426, mag: 1.8 },
+  { name: 'Alnilam', ra: 5.6036, dec: -1.2019, mag: 1.7 },
+  { name: 'Mintaka', ra: 5.5334, dec: -0.2991, mag: 2.2 },
+
+  { name: 'Aldebaran', ra: 4.5987, dec: 16.5093, mag: 0.9 },
+  { name: 'Ain', ra: 4.4769, dec: 19.1804, mag: 3.5 },
+  { name: 'Elnath', ra: 5.4382, dec: 28.6075, mag: 1.7 },
+  { name: 'Tianguan', ra: 5.6274, dec: 21.1425, mag: 3.0 },
+  { name: 'Alcyone', ra: 3.7914, dec: 24.1051, mag: 2.9 },
+
+  { name: 'Castor', ra: 7.5767, dec: 31.8883, mag: 1.6 },
+  { name: 'Pollux', ra: 7.7553, dec: 28.0262, mag: 1.1 },
+  { name: 'Alhena', ra: 6.6285, dec: 16.3993, mag: 1.9 },
+  { name: 'Wasat', ra: 7.3354, dec: 21.9823, mag: 3.5 },
+  { name: 'Mebsuta', ra: 6.7322, dec: 25.1311, mag: 3.0 },
+  { name: 'Tejat', ra: 6.3827, dec: 22.5136, mag: 2.9 },
+  { name: 'Propus', ra: 6.2479, dec: 22.5068, mag: 3.3 },
+
+  { name: 'Capella', ra: 5.2782, dec: 45.9980, mag: 0.1 },
+  { name: 'Menkalinan', ra: 5.9921, dec: 44.9474, mag: 1.9 },
+  { name: 'Mahasim', ra: 5.9954, dec: 37.2126, mag: 2.6 },
+  { name: 'Hassaleh', ra: 4.9499, dec: 33.1661, mag: 2.7 },
+
+  { name: 'Sirius', ra: 6.7525, dec: -16.7161, mag: -1.5 },
+  { name: 'Procyon', ra: 7.6550, dec: 5.2250, mag: 0.4 },
+
+  // Spring finder constellations
+  { name: 'Regulus', ra: 10.1395, dec: 11.9672, mag: 1.4 },
+  { name: 'Algieba', ra: 10.3329, dec: 19.8415, mag: 2.0 },
+  { name: 'Zosma', ra: 11.2351, dec: 20.5237, mag: 2.6 },
+  { name: 'Chertan', ra: 11.2373, dec: 15.4296, mag: 3.3 },
+  { name: 'Denebola', ra: 11.8177, dec: 14.5721, mag: 2.1 },
+  { name: 'Arcturus', ra: 14.2610, dec: 19.1825, mag: 0.0 },
+  { name: 'Spica', ra: 13.4199, dec: -11.1613, mag: 1.0 }
 ];
 
 const CONSTELLATION_SEGMENTS = [
@@ -663,7 +938,40 @@ const CONSTELLATION_SEGMENTS = [
   { group: 'Serpens', stars: ['Nu Ser', 'Xi Ser'] },
   { group: 'Serpens', stars: ['Xi Ser', 'Omicron Ser'] },
   { group: 'Serpens', stars: ['Omicron Ser', 'Eta Ser'] },
-  { group: 'Serpens', stars: ['Eta Ser', 'Theta1 Ser'] }
+  { group: 'Serpens', stars: ['Eta Ser', 'Theta1 Ser'] },
+
+  { group: 'Orion', stars: ['Betelgeuse', 'Bellatrix'] },
+  { group: 'Orion', stars: ['Bellatrix', 'Mintaka'] },
+  { group: 'Orion', stars: ['Mintaka', 'Alnilam'] },
+  { group: 'Orion', stars: ['Alnilam', 'Alnitak'] },
+  { group: 'Orion', stars: ['Betelgeuse', 'Alnitak'] },
+  { group: 'Orion', stars: ['Alnitak', 'Saiph'] },
+  { group: 'Orion', stars: ['Saiph', 'Rigel'] },
+  { group: 'Orion', stars: ['Rigel', 'Mintaka'] },
+
+  { group: 'Taurus', stars: ['Aldebaran', 'Tianguan'] },
+  { group: 'Taurus', stars: ['Aldebaran', 'Ain'] },
+  { group: 'Taurus', stars: ['Ain', 'Elnath'] },
+
+  { group: 'Gemini', stars: ['Castor', 'Pollux'] },
+  { group: 'Gemini', stars: ['Castor', 'Mebsuta'] },
+  { group: 'Gemini', stars: ['Mebsuta', 'Tejat'] },
+  { group: 'Gemini', stars: ['Tejat', 'Propus'] },
+  { group: 'Gemini', stars: ['Pollux', 'Wasat'] },
+  { group: 'Gemini', stars: ['Wasat', 'Alhena'] },
+
+  { group: 'Auriga', stars: ['Capella', 'Menkalinan'] },
+  { group: 'Auriga', stars: ['Menkalinan', 'Mahasim'] },
+  { group: 'Auriga', stars: ['Mahasim', 'Elnath'] },
+  { group: 'Auriga', stars: ['Elnath', 'Hassaleh'] },
+  { group: 'Auriga', stars: ['Hassaleh', 'Capella'] },
+
+  { group: 'Leo', stars: ['Regulus', 'Algieba'] },
+  { group: 'Leo', stars: ['Algieba', 'Zosma'] },
+  { group: 'Leo', stars: ['Zosma', 'Denebola'] },
+  { group: 'Leo', stars: ['Denebola', 'Chertan'] },
+  { group: 'Leo', stars: ['Chertan', 'Regulus'] },
+  { group: 'Leo', stars: ['Zosma', 'Chertan'] }
 ];
 
 const CONSTELLATION_LABEL_GROUPS = {
@@ -679,7 +987,12 @@ const CONSTELLATION_LABEL_GROUPS = {
   Draco: ['Eltanin', 'Rastaban', 'Kuma', 'Thuban', 'Edasich'],
   Andromeda: ['Alpheratz', 'Mirach', 'Almach', 'Mu And'],
   Perseus: ['Mirfak', 'Algol', 'Delta Per', 'Eta Per'],
-  Serpens: ['Nu Ser', 'Xi Ser', 'Omicron Ser', 'Eta Ser']
+  Serpens: ['Nu Ser', 'Xi Ser', 'Omicron Ser', 'Eta Ser'],
+  Orion: ['Betelgeuse', 'Bellatrix', 'Rigel', 'Saiph'],
+  Taurus: ['Aldebaran', 'Ain', 'Tianguan', 'Elnath'],
+  Gemini: ['Castor', 'Pollux', 'Alhena', 'Tejat'],
+  Auriga: ['Capella', 'Menkalinan', 'Mahasim', 'Hassaleh'],
+  Leo: ['Regulus', 'Algieba', 'Zosma', 'Denebola']
 };
 
 const CONSTELLATION_LABEL_OFFSETS = {
@@ -695,8 +1008,39 @@ const CONSTELLATION_LABEL_OFFSETS = {
   Draco: { x: 0, y: -18 },
   Andromeda: { x: 12, y: -18 },
   Perseus: { x: 0, y: -18 },
-  Serpens: { x: 0, y: 22 }
+  Serpens: { x: 0, y: 22 },
+  Orion: { x: 46, y: 0 },
+  Taurus: { x: 0, y: -22 },
+  Gemini: { x: 0, y: -20 },
+  Auriga: { x: 0, y: 0 },
+  Leo: { x: 0, y: 26 }
 };
+
+const SEASON_LABELS = {
+  winter: 'Winter',
+  spring: 'Spring',
+  summer: 'Summer',
+  fall: 'Fall'
+};
+
+function getSeasonKey(date) {
+  const month = date.getMonth();
+
+  if (month === 11 || month <= 1) return 'winter';
+  if (month <= 4) return 'spring';
+  if (month <= 7) return 'summer';
+  return 'fall';
+}
+
+function getSeasonalFutureTargets(seasonKey, pinnedSlug = '') {
+  // Year-round targets (no `seasons`) plus everything tagged for this season.
+  // A target opened from a shared dossier link stays available out of season.
+  return FUTURE_TARGETS.filter((target) => (
+    !target.seasons ||
+    target.seasons.includes(seasonKey) ||
+    (pinnedSlug && getTargetDossierSlug(target) === pinnedSlug)
+  ));
+}
 
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
@@ -2452,7 +2796,7 @@ function getTargetFramingPreview(target) {
   }
 
   if (type === 'Open Cluster') {
-    const isDoubleCluster = title.includes('Double Cluster');
+    const isDoubleCluster = title.includes('Double Cluster') || Boolean(target?.isHuge);
     return {
       headline: 'Cluster framing preview',
       fit: isDoubleCluster ? 'Wide visual target' : 'Good fit',
@@ -2516,7 +2860,7 @@ function getTargetFramingPreview(target) {
   }
 
   if (type === 'Emission Nebula' || type === 'Supernova Remnant') {
-    const isHuge = title.includes('North America') || title.includes('Veil');
+    const isHuge = Boolean(target?.isHuge) || title.includes('North America') || title.includes('Veil');
     return {
       headline: isHuge ? 'Huge nebula framing preview' : 'Nebula framing preview',
       fit: isHuge ? 'Too large native' : 'Wide field preferred',
@@ -2591,6 +2935,64 @@ const TARGET_EQUIPMENT_PROFILES = {
   },
   'Double Cluster': {
     recommended: ['cpc800', 'eyepiece32', 'asi294mc', 'astromaniaF63Reducer'],
+    missing: []
+  },
+  'M42 Orion Nebula': {
+    recommended: ['asi294mc', 'astromaniaF63Reducer', 'cpc800', 'eyepiece32', 'uhc'],
+    missing: []
+  },
+  Pleiades: {
+    recommended: ['cpc800', 'eyepiece32', 'asi294mc', 'astromaniaF63Reducer'],
+    missing: [
+      {
+        name: 'Wider-field imaging system',
+        note: 'The full cluster is about two degrees across, well beyond the CPC 800 field even with the reducer.'
+      }
+    ]
+  },
+  'M1 Crab Nebula': {
+    recommended: ['asi294mc', 'astromaniaF63Reducer', 'uhc', 'cpc800'],
+    missing: []
+  },
+  'Eskimo Nebula': {
+    recommended: ['cpc800', 'eyepiece25', 'eyepiece10', 'uhc', 'asi294mc'],
+    missing: []
+  },
+  M35: {
+    recommended: ['cpc800', 'eyepiece32', 'asi294mc', 'astromaniaF63Reducer'],
+    missing: []
+  },
+  M37: {
+    recommended: ['cpc800', 'eyepiece32', 'asi294mc', 'astromaniaF63Reducer'],
+    missing: []
+  },
+  'Rosette Nebula': {
+    recommended: ['asi294mc', 'astromaniaF63Reducer', 'uhc', 'cpc800'],
+    missing: [
+      {
+        name: 'Wider-field imaging system',
+        note: 'The nebula is more than a degree across, so the CPC 800 captures only a section of the ring.'
+      }
+    ]
+  },
+  'M81 Bode’s Galaxy': {
+    recommended: ['asi294mc', 'astromaniaF63Reducer', 'cpc800', 'eyepiece32'],
+    missing: []
+  },
+  'Leo Triplet': {
+    recommended: ['asi294mc', 'astromaniaF63Reducer', 'cpc800'],
+    missing: []
+  },
+  M3: {
+    recommended: ['cpc800', 'eyepiece32', 'eyepiece10', 'asi294mc'],
+    missing: []
+  },
+  'M101 Pinwheel Galaxy': {
+    recommended: ['asi294mc', 'astromaniaF63Reducer', 'cpc800'],
+    missing: []
+  },
+  'M104 Sombrero Galaxy': {
+    recommended: ['asi294mc', 'cpc800', 'eyepiece25'],
     missing: []
   },
   Saturn: {
@@ -2739,7 +3141,7 @@ function getTargetActionPlan(target) {
     return {
       headline: 'Cluster setup',
       difficulty: 'Easy',
-      eyepiece: title.includes('Double Cluster') ? '32mm preferred; keep it low power and wide' : '32mm to locate, 25mm if you want a tighter view',
+      eyepiece: title.includes('Double Cluster') || target?.isHuge ? '32mm preferred; keep it low power and wide' : '32mm to locate, 25mm if you want a tighter view',
       filter: 'None. Skip UHC for open clusters.',
       capture: 'iPhone photo or short exposure stack. Keep stars from overexposing.',
       approach: 'Use low power, frame the whole cluster, then take several short captures.',
@@ -2788,14 +3190,33 @@ function getTargetActionPlan(target) {
   }
 
   if (type === 'Emission Nebula' || type === 'Supernova Remnant') {
-    const isHuge = title.includes('North America') || title.includes('Veil');
+    const isHuge = Boolean(target?.isHuge) || title.includes('North America') || title.includes('Veil');
+    const finderRegion = target?.constellation || 'nearby';
+
+    if (target?.isBright) {
+      return {
+        headline: 'Bright nebula setup',
+        difficulty: 'Easy-medium',
+        eyepiece: '32mm to frame the nebula, then 25mm or 10mm on the bright core',
+        filter: 'Not required. UHC adds contrast to the outer wings; compare with and without it.',
+        capture: 'Camera or iPhone both work. Use short exposures for the core and longer ones for the faint outer wings.',
+        approach: `Use the ${finderRegion} finder stars, center at low power, and take a short test frame to check that the core is not blown out.`,
+        why: isMoonSensitive ? 'Bright enough to show through some moonlight, though the faint outer nebulosity will be washed out.' : 'One of the brightest nebulae in the sky, so it is forgiving of exposure, focus, and sky conditions.',
+        checklist: [
+          'Start with the 32mm eyepiece',
+          'Keep exposures short enough to hold the core',
+          isTreeSensitive ? 'Wait until it clears the local tree line' : 'Shoot when it is highest'
+        ]
+      };
+    }
+
     return {
       headline: isHuge ? 'Huge faint nebula setup' : 'Nebula setup',
       difficulty: isHuge ? 'Hard' : 'Medium-hard',
       eyepiece: '32mm / widest field available. Do not use high power.',
-      filter: 'UHC strongly recommended; OIII-style would be ideal for Veil if you add one later.',
+      filter: title.includes('Veil') ? 'UHC strongly recommended; OIII-style would be ideal for Veil if you add one later.' : 'UHC strongly recommended.',
       capture: 'Camera preferred. iPhone may need stacking and careful stretching; visual can be very subtle.',
-      approach: 'Use Deneb/Cygnus finder stars, keep the field wide, and compare filtered vs unfiltered views.',
+      approach: `Use the ${finderRegion} finder stars, keep the field wide, and compare filtered vs unfiltered views.`,
       why: isMoonSensitive ? 'Diffuse nebula contrast drops fast under moonlight, even when the target is technically high enough.' : 'These targets are large and faint, so filter + dark sky beats magnification.',
       checklist: [
         'Use the UHC filter',
@@ -2875,6 +3296,15 @@ function getTargetDifficultyScore(target) {
     default:
       score = 2.6;
       factors.push('moderate setup');
+  }
+
+  if (Number.isFinite(target.baseDifficulty)) {
+    score = target.baseDifficulty;
+  }
+
+  if (target.isBright) {
+    factors.length = 0;
+    factors.push('bright target', 'forgiving target');
   }
 
   if (target.plannerStatus?.className === 'below') {
@@ -3486,6 +3916,18 @@ export default function SkyMap({ gallery, captainsLog = [], equipment = [], setS
       .filter(Boolean);
   }, [gallery, date, observer]);
 
+  const seasonKey = getSeasonKey(date);
+  const seasonLabel = SEASON_LABELS[seasonKey];
+  const pinnedTargetSlug = useMemo(() => {
+    if (typeof window === 'undefined') return '';
+    const params = new URLSearchParams(window.location.search);
+    return params.get('view') === 'dossier' ? params.get('target') || '' : '';
+  }, []);
+  const seasonalFutureTargets = useMemo(
+    () => getSeasonalFutureTargets(seasonKey, pinnedTargetSlug),
+    [seasonKey, pinnedTargetSlug]
+  );
+
   const mappedFutureTargets = useMemo(() => {
     const moonEq = getPlanetRaDec(Body.Moon, date, observer);
     const moonAltAz = getBodyAltAz(Body.Moon, date, observer);
@@ -3498,7 +3940,7 @@ export default function SkyMap({ gallery, captainsLog = [], equipment = [], setS
       phasePercent: Math.round((moonIllumination.phase_fraction ?? 0) * 100)
     };
 
-    return FUTURE_TARGETS.map((target, actualIndex) => {
+    return seasonalFutureTargets.map((target, actualIndex) => {
       let ra = target.ra;
       let dec = target.dec;
 
@@ -3542,7 +3984,7 @@ export default function SkyMap({ gallery, captainsLog = [], equipment = [], setS
         isFutureTarget: true
       };
     }).filter(Boolean);
-  }, [date, observer]);
+  }, [date, observer, seasonalFutureTargets]);
 
 
 
@@ -4702,7 +5144,7 @@ export default function SkyMap({ gallery, captainsLog = [], equipment = [], setS
             <div className="tonightHeaderRow">
               <div>
                 <strong>{formatMapTime(date)}</strong>
-                <small>{futureBestCount} best now · {futureGoodCount} worth tracking</small>
+                <small>{seasonLabel} targets · {futureBestCount} best now · {futureGoodCount} worth tracking</small>
               </div>
 
               <div className="inlineModeToggle" aria-label="Sky map display mode controls">
@@ -5470,7 +5912,7 @@ export default function SkyMap({ gallery, captainsLog = [], equipment = [], setS
             </button>
           </div>
 
-          <small>{catalogView === 'future' ? 'Target Planner List' : catalogView === 'visitors' ? 'Closest Visitors List' : 'Mission Archive'}</small>
+          <small>{catalogView === 'future' ? `Target Planner List · ${seasonLabel} Sky` : catalogView === 'visitors' ? 'Closest Visitors List' : 'Mission Archive'}</small>
 
           {catalogView === 'future' && (
             <div className="plannerControlsPanel tonightModePanel">
